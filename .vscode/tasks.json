@@ -1,0 +1,29 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "RJDAP: run baseline",
+      "type": "process",
+      "command": "${command:python.interpreterPath}",
+      "args": ["-m", "main"],
+      "options": {"cwd": "${workspaceFolder}"},
+      "problemMatcher": []
+    },
+    {
+      "label": "RJDAP: run unit tests",
+      "type": "process",
+      "command": "${command:python.interpreterPath}",
+      "args": ["-m", "unittest", "discover", "-s", "tests", "-v"],
+      "options": {"cwd": "${workspaceFolder}"},
+      "problemMatcher": []
+    },
+    {
+      "label": "RJDAP: run Phase 3 experiments",
+      "type": "process",
+      "command": "${command:python.interpreterPath}",
+      "args": ["run_experiments.py", "--capture"],
+      "options": {"cwd": "${workspaceFolder}"},
+      "problemMatcher": []
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+Final Phase 3 submission status
+===============================
+Completed: reliable UDP implementation, unit tests, 20 measured runs, 8 actual
+pcap files, raw packet logs, reproducible test and plot scripts, seven-page RFC,
+seven-page technical report, nine-slide presentation, and demo script.
+
+Before LMS submission:
+1. Run the Linux netem script on an isolated Linux VM if required by the TA.
+   Current measured results are Windows application-level injection, not netem.
+2. Record the final demo using DEMO_SCRIPT.md, upload it and test public access.
+   The final link must be added to README.txt.
+3. Verify the private repository contains the final revision and the team has access.
+4. Review all files as a team, especially the reported timer limitations.
+
+Linux portability update: run bash scripts/test_linux.sh and CAPTURE=0 RUNS=1 bash scripts/run_netem.sh for fast validation; then run the full five-run Linux capture suite. The GitHub Actions workflow is prepared but not executed locally.

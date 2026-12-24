@@ -1,0 +1,71 @@
+name: RJDAP validation
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Prepare project
+        run: |
+          python -VV
+          uname -sr
+          bash -n scripts/test_linux.sh
+          bash -n scripts/run_netem.sh
+      - name: Run protocol tests and all four UDP scenarios
+        run: bash scripts/test_linux.sh
+      - name: Run all four scenarios in an isolated Linux network namespace
+        run: |
+          command -v tc
+          command -v ip
+          CAPTURE=0 RUNS=1 PYTHON="$(command -v python)" bash scripts/run_netem.sh
+      - name: Save Linux measurements
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: linux-evidence
+          path: |
+            results/linux_smoke/
+            results/linux_netem/
+          if-no-files-found: warn
+          retention-days: 7
+
+  compatibility:
+    if: github.event_name == 'workflow_dispatch'
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ['3.10', '3.13']
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Run the same tests on both platforms
+        shell: bash
+        run: |
+          python -m unittest discover -s tests -v
+          python run_experiments.py --runs 1 --output results/ci
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: udp-${{ matrix.os }}-python-${{ matrix.python }}
+          path: results/ci/
+          if-no-files-found: warn

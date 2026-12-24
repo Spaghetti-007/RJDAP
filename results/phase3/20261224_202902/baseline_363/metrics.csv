@@ -1,0 +1,2 @@
+completed,correct,completion_s,reassigned,retries,duplicates,failed,distribution,scenario,seed,crash_killed,worker_idle_time_ms,executions,window,mode,passed,worker_1_idle_ms,worker_2_idle_ms,worker_3_idle_ms,worker_4_idle_ms
+1000,True,2.3613608001032844,0,0,0,0,"{1: 250, 2: 250, 3: 250, 4: 250}",baseline,363,False,12677.54,1000,8,seeded-application,True,3184.83,3182.74,3161.33,3148.64
