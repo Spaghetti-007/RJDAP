@@ -12,7 +12,7 @@ One dispatcher sends 1,000 integers to four workers over UDP. Each worker square
 
 The [project proposal](docs/phase1/RJDAP_Project_Proposal.pdf) defines the workload and the failures the system must handle. The [initial Mini-RFC](docs/phase1/RJDAP_Mini_RFC_Phase1.pdf) describes how the dispatcher and workers communicate.
 
-[Watch the prototype demo](https://drive.google.com/file/d/1dyXRzsqJ9HIdLDszshwByG9ObRvlZML1/view?usp=drive_link)
+The prototype video link is in [README.txt](README.txt).
 
 ## Phase 2
 
@@ -32,7 +32,7 @@ For packet captures and the commands used to reproduce each Linux trial, open a 
 
 **Final specification and performance evaluation**
 
-[Final Mini-RFC](docs/phase3/RJDAP_Final_Mini_RFC.pdf) · [Technical report](docs/phase3/RJDAP_Technical_Report.pdf) · [Presentation slides](docs/phase3/RJDAP_Final_Presentation.pptx) · [Demo script](docs/phase3/DEMO_SCRIPT.md)
+[Final Mini-RFC](docs/phase3/RJDAP_Final_Mini_RFC.pdf) · [Technical report](docs/phase3/RJDAP_Technical_Report.pdf) · [Presentation slides](docs/phase3/RJDAP_Final_Presentation.pptx)
 
 All 40 Phase 3 runs (20 Windows and 20 Linux) completed 1,000 tasks correctly. The table below shows Windows medians across five runs per scenario. These [Windows measurements](results/phase3/20261224_202902/measurements.csv) used application-level loss and delay and predate the logging optimization.
 
@@ -60,7 +60,7 @@ The Windows and Linux timings reflect different hosts, logging implementations a
 
 In the [packet trace excerpt](docs/phase3/pcap_excerpt.csv), worker 3 sends the result for task 27 in frames 56 and 470. The dispatcher acknowledges it in frame 518. Open the [original capture](results/phase3/20261224_202902/loss_361/traffic.pcap) in Wireshark and filter by `udp.port == 5000` to inspect the exchange.
 
-[Result plots](docs/phase3/plots/) · [Raw logs and captures](results/phase3/20261224_202902/) · [Submission checklist](docs/phase3/SUBMISSION_CHECKLIST.txt)
+[Result plots](docs/phase3/plots/) · [Raw logs and captures](results/phase3/20261224_202902/)
 
 The final demo video link is pending. [README.txt](README.txt) tracks the recording link and setup instructions.
 

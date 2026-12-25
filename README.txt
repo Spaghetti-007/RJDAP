@@ -1,7 +1,7 @@
 RJDAP | CSE361 | Team 7
 =======================
 
-Open this Network folder in VS Code. Use Python 3.10 or newer. The server,
+Open the RJDAP repository folder in VS Code. Use Python 3.10 or newer. The server,
 workers, tests and experiment runner use only the Python standard library.
 Use python3 in place of python on Linux if needed.
 
@@ -31,14 +31,12 @@ Folder guide
     tests/                  Protocol and reliability unit tests
     scripts/                Linux validation scripts
     tools/                  Plotting, trace extraction and baseline runs
-    tools/reporting/        PDF and slide generators
     docs/phase1/            Original proposal and draft specification
     docs/phase2/            Updated Mini-RFC with sections 4-7
     results/phase2/         Archived Windows, Linux netem and fragmentation trials
-    docs/phase3/            Final reports, slides, demo script, checklist and plots
+    docs/phase3/            Final reports, slides and plots
     results/phase3/         Measured packet logs, raw CSVs and PCAP traces
     .github/workflows/      CI validation
-    .vscode/                Editor tasks and interpreter preferences
 
 New runs get a timestamped results directory. Git tracks the archived Phase 2
 results, the original Phase 3 Windows session and the verified Linux archive.
@@ -88,13 +86,10 @@ Plotting requires matplotlib. Trace extraction requires tshark on PATH.
     python tools/extract_trace.py results/phase3/20261224_202902/loss_361/traffic.pcap
     python -m tools.run_baseline
 
-Generated plots go to results/plots/. The report and slide builders are optional
-authoring tools for the Windows and Linux data. They require ReportLab and the
-original Artifact Tool runtime respectively. They are unnecessary for testing.
+Generated plots go to results/plots/.
 
 Demo
 ----
 Phase 1 video
 https://drive.google.com/file/d/1dyXRzsqJ9HIdLDszshwByG9ObRvlZML1/view?usp=drive_link
 Final Demo Video: PENDING - replace this line with the publicly accessible link.
-See docs/phase3/DEMO_SCRIPT.md.
