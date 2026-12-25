@@ -10,7 +10,7 @@ permissions:
 jobs:
   linux:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
@@ -26,12 +26,39 @@ jobs:
           bash -n scripts/run_netem.sh
       - name: Run protocol tests and all four UDP scenarios
         run: bash scripts/test_linux.sh
-      - name: Run all four scenarios in an isolated Linux network namespace
+      - name: Install packet capture tools on the disposable runner
+        run: |
+          sudo apt-get update
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y wireshark-common
+          command -v dumpcap
+      - name: Run five repetitions of each kernel netem scenario with captures
         run: |
           command -v tc
           command -v ip
-          CAPTURE=0 RUNS=1 PYTHON="$(command -v python)" bash scripts/run_netem.sh
-      - name: Save Linux measurements
+          sudo env CAPTURE=1 RUNS=5 PYTHON="$(command -v python)" bash scripts/run_netem.sh
+      - name: Verify measurements and packet captures
+        run: |
+          python - <<'PY'
+          import csv, statistics
+          from pathlib import Path
+          root = next(Path('results/linux_netem').iterdir())
+          rows = list(csv.DictReader((root / 'measurements.csv').open()))
+          assert len(rows) == 20, len(rows)
+          lines = ['Scenario | Passed | Min s | Median s | Max s | Sample variance s^2 | Captures', '--- | --- | --- | --- | --- | --- | ---']
+          for scenario in ('baseline', 'crash', 'loss', 'delayed_ack'):
+              group = [r for r in rows if r['scenario'] == scenario]
+              assert len(group) == 5 and all(r['passed'] == 'True' and r['completed'] == '1000' and r['correct'] == 'True' for r in group), group
+              captures = list((root / scenario).rglob('traffic.pcap'))
+              assert len(captures) == 2 and all(p.stat().st_size > 24 for p in captures), captures
+              times = [float(r['completion_s']) for r in group]
+              lines.append(f'{scenario} | 5/5 | {min(times):.3f} | {statistics.median(times):.3f} | {max(times):.3f} | {statistics.variance(times):.6f} | {len(captures)}')
+          text = '\n'.join(lines) + '\n'
+          print(text)
+          import os
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as f:
+              f.write(text)
+          PY
+      - name: Save Linux measurements and captures
         if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -39,8 +66,8 @@ jobs:
           path: |
             results/linux_smoke/
             results/linux_netem/
-          if-no-files-found: warn
-          retention-days: 7
+          if-no-files-found: error
+          retention-days: 90
 
   compatibility:
     if: github.event_name == 'workflow_dispatch'
