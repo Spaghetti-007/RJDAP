@@ -14,9 +14,9 @@ Do not reuse the Phase 1 video as the final video.
 5. 5:00-6:30 - Open a real loss-scenario traffic.pcap in Wireshark. Use
    udp.port == 5000 and inspect the UDP payload. Compare repeated TASK_RESULT
    (type 04) for the same task and the returned ACK_RESULT (type 05).
-6. 6:30-7:45 - Show the report's five-run summary and charts. Explain why loss
+6. 6:30-7:45 - Show both Windows and Linux five-run summaries and charts. Explain why loss
    and server-outbound delay change completion time and retransmissions.
-7. 7:45-8:30 - Discuss Windows application-level injection vs Linux netem,
+7. 7:45-8:30 - Show the verified Linux kernel netem results (20/20); explain software vs kernel impairment,
    finite retries, in-memory state, fragmentation bound and limitations.
 
 Upload the finished recording to a team-controlled service and set access to

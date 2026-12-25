@@ -1,15 +1,22 @@
 Final Phase 3 submission status
 ===============================
-Completed: reliable UDP implementation, unit tests, 20 measured runs, 8 actual
-pcap files, raw packet logs, reproducible test and plot scripts, seven-page RFC,
-seven-page technical report, nine-slide presentation, and demo script.
+
+Completed:
+- Reliable UDP implementation and protocol unit tests.
+- 20/20 historical Windows application-impairment runs, eight PCAPs.
+- 20/20 Linux kernel netem runs, eight validated PCAPs.
+- Raw measurements, packet logs, reproducible scripts and statistical summary.
+- Seven-page final Mini-RFC, eight-page technical report, final presentation.
+- Linux verification: https://github.com/Spaghetti-007/RJDAP/actions/runs/51854958084
+  Archive: results/phase3/linux-netem-20261226.zip
 
 Before LMS submission:
-1. Run the Linux netem script on an isolated Linux VM if required by the TA.
-   Current measured results are Windows application-level injection, not netem.
-2. Record the final demo using DEMO_SCRIPT.md, upload it and test public access.
-   The final link must be added to README.txt.
-3. Verify the private repository contains the final revision and the team has access.
-4. Review all files as a team, especially the reported timer limitations.
+1. Record the final demo using DEMO_SCRIPT.md (maximum 10 minutes).
+2. Upload it, grant anyone-with-link viewing access, and test the link.
+3. Replace the pending Final Demo Video line in README.txt.
+4. Verify the repository revision, intended visibility and team access.
+5. Review the report's baseline interpretation: eight dispatch slots per
+   worker in the experiments, one per worker in the main.py baseline demo.
 
-Linux portability update: run bash scripts/test_linux.sh and CAPTURE=0 RUNS=1 bash scripts/run_netem.sh for fast validation; then run the full five-run Linux capture suite. The GitHub Actions workflow is prepared but not executed locally.
+The Linux evidence is complete. Windows and Linux timings are separate
+experiments, not a causal operating-system performance comparison.
