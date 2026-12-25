@@ -8,6 +8,7 @@ results/*
 !results/phase3/
 results/phase3/*
 !results/phase3/20261224_202902/
+!results/phase3/linux_netem/
 capture.log
 .env
 .env.*
