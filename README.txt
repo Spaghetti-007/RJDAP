@@ -37,11 +37,11 @@ Folder guide
     results/phase2/         Archived Windows, Linux netem and fragmentation trials
     docs/phase3/            Final reports, slides, demo script, checklist and plots
     results/phase3/         Measured packet logs, raw CSVs and PCAP traces
-    .github/workflows/      Private CI validation
+    .github/workflows/      CI validation
     .vscode/                Editor tasks and interpreter preferences
 
 New runs get a timestamped results directory. Git tracks the archived Phase 2
-results and the original Phase 3 measurement session. Local archives stay outside the repository.
+results, the original Phase 3 Windows session and the verified Linux archive.
 
 Linux
 -----
@@ -61,14 +61,27 @@ A successful workflow saves test logs and measurements with its run.
 
 Evidence and reproduction
 -------------------------
-The original report uses results/phase3/20261224_202902/ on Windows. That
+The Windows section of the report uses results/phase3/20261224_202902/. That
 directory contains 20 runs and eight captures. Timings in that report predate
 the logging optimization. New runs record the OS, kernel and Python version.
 The logger keeps one line-buffered CSV open per process. The 200 ms dispatch
 deadline, 350 ms ACK retry, five-send limits and 512-byte datagrams are unchanged.
 A server registers each result once even when different workers compute it.
 
-For the archived report, substitute the paths below for its older script paths.
+The updated report also uses results/phase3/linux-netem-20261226.zip.
+20/20 Linux kernel netem runs passed (seeds 361-365), with eight verified
+PCAPs. The statistical summary is results/phase3/linux-netem-20261226.md.
+GitHub Actions run: https://github.com/Spaghetti-007/RJDAP/actions/runs/51854958084
+Extract the archive to inspect the combined measurements.csv and raw logs.
+The Linux script applies the following tc commands inside its temporary namespace:
+    tc qdisc add dev lo root netem loss 10%
+    tc qdisc del dev lo root
+    tc qdisc add dev lo root handle 1: prio bands 3 priomap 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+    tc qdisc add dev lo parent 1:3 handle 30: netem delay 150ms
+    tc filter add dev lo protocol ip parent 1: prio 1 u32 match ip protocol 17 0xff match ip sport 5000 0xffff flowid 1:3
+The namespace is removed at exit. Do not apply these commands to the host interface.
+
+Reproduce the historical Windows plots with the following commands.
 Plotting requires matplotlib. Trace extraction requires tshark on PATH.
 
     python tools/plot_results.py results/phase3/20261224_202902/measurements.csv
@@ -76,11 +89,12 @@ Plotting requires matplotlib. Trace extraction requires tshark on PATH.
     python -m tools.run_baseline
 
 Generated plots go to results/plots/. The report and slide builders are optional
-authoring tools for the historical Windows data. They require ReportLab and the
+authoring tools for the Windows and Linux data. They require ReportLab and the
 original Artifact Tool runtime respectively. They are unnecessary for testing.
 
 Demo
 ----
 Phase 1 video
 https://drive.google.com/file/d/1dyXRzsqJ9HIdLDszshwByG9ObRvlZML1/view?usp=drive_link
-Final demo video pending. See docs/phase3/DEMO_SCRIPT.md.
+Final Demo Video: PENDING - replace this line with the publicly accessible link.
+See docs/phase3/DEMO_SCRIPT.md.

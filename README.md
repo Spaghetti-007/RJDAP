@@ -34,7 +34,7 @@ For packet captures and the commands used to reproduce each Linux trial, open a 
 
 [Final Mini-RFC](docs/phase3/RJDAP_Final_Mini_RFC.pdf) · [Technical report](docs/phase3/RJDAP_Technical_Report.pdf) · [Presentation slides](docs/phase3/RJDAP_Final_Presentation.pptx) · [Demo script](docs/phase3/DEMO_SCRIPT.md)
 
-All 20 runs in the technical report completed 1,000 tasks correctly. The table shows medians across five runs per scenario. These [Windows measurements](results/phase3/20261224_202902/measurements.csv) used application-level loss and delay and predate the logging optimization.
+All 40 Phase 3 runs (20 Windows and 20 Linux) completed 1,000 tasks correctly. The table below shows Windows medians across five runs per scenario. These [Windows measurements](results/phase3/20261224_202902/measurements.csv) used application-level loss and delay and predate the logging optimization.
 
 | Scenario | Completion time | Reassignments | Duplicate results dropped |
 | --- | ---: | ---: | ---: |
@@ -42,6 +42,19 @@ All 20 runs in the technical report completed 1,000 tasks correctly. The table s
 | Worker crash | 2.36 s | 8 | 0 |
 | 10% packet loss | 3.28 s | 149 | 215 |
 | 150 ms outbound delay | 12.84 s | 1,102 | 3,063 |
+
+### Linux kernel netem (verified 26 December 2026)
+
+| Scenario | Passed | Min time | Median time | Max time | PCAPs |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Baseline | 5/5 | 0.061 s | 0.063 s | 0.065 s | 2 |
+| Worker crash | 5/5 | 0.201 s | 0.203 s | 0.206 s | 2 |
+| 10% packet loss | 5/5 | 1.618 s | 1.868 s | 2.169 s | 2 |
+| 150 ms outbound delay | 5/5 | 4.812 s | 4.812 s | 4.814 s | 2 |
+
+[Linux statistical summary](results/phase3/linux-netem-20261226.md) · [Raw archive (CSV logs and PCAPs)](results/phase3/linux-netem-20261226.zip) · [Successful GitHub Actions run](https://github.com/Spaghetti-007/RJDAP/actions/runs/51854958084).
+
+The Windows and Linux timings reflect different hosts, logging implementations and impairment methods; they do not isolate an operating-system performance difference. The updated technical report includes min/median/max, sample variance and distinct reassigned task IDs derived from packet logs.
 
 **Why can reassignments exceed 1,000?** A task can time out more than once. Each reassignment counts as a separate event, even when the task ID stays the same.
 
