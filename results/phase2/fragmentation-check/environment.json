@@ -1,0 +1,10 @@
+{
+  "platform": "Windows-11-10.0.26200-SP0",
+  "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+  "backend": "local",
+  "tasks": 30,
+  "padding": 1400,
+  "runs_per_scenario": 1,
+  "started_utc": "20261201T215923308144Z",
+  "concurrent_trial_limit": 4
+}

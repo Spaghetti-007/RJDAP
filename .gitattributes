@@ -8,3 +8,4 @@
 *.pptx binary
 *.png binary
 *.csv text eol=lf
+results/phase2/** -text

@@ -1,0 +1,8 @@
+ip netns exec rjd-s10ee1398 tc -s qdisc show dev rjs10ee1398
+qdisc netem 8013: root refcnt 5 limit 1000 delay 150ms seed 12355759571383941526
+ Sent 130365 bytes 2021 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+ip netns exec rjd-w10ee1398 tc -s qdisc show dev rjw10ee1398
+qdisc noqueue 0: root refcnt 2 
+ Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0

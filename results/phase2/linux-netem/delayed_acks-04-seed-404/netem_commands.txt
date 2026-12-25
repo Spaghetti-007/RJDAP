@@ -1,0 +1,14 @@
+ip netns add rjd-s10ee139a
+ip netns add rjd-w10ee139a
+ip link add rjs10ee139a type veth peer name rjw10ee139a
+ip link set rjs10ee139a netns rjd-s10ee139a
+ip link set rjw10ee139a netns rjd-w10ee139a
+ip -n rjd-s10ee139a addr add 10.77.0.1/24 dev rjs10ee139a
+ip -n rjd-s10ee139a link set rjs10ee139a up
+ip -n rjd-s10ee139a link set lo up
+ip -n rjd-w10ee139a addr add 10.77.0.2/24 dev rjw10ee139a
+ip -n rjd-w10ee139a link set rjw10ee139a up
+ip -n rjd-w10ee139a link set lo up
+ip netns exec rjd-s10ee139a tc qdisc add dev rjs10ee139a root netem delay 150ms
+ip netns del rjd-w10ee139a
+ip netns del rjd-s10ee139a

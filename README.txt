@@ -33,13 +33,15 @@ Folder guide
     tools/                  Plotting, trace extraction and baseline runs
     tools/reporting/        PDF and slide generators
     docs/phase1/            Original proposal and draft specification
+    docs/phase2/            Updated Mini-RFC with sections 4-7
+    results/phase2/         Archived Windows, Linux netem and fragmentation trials
     docs/phase3/            Final reports, slides, demo script, checklist and plots
     results/phase3/         Measured packet logs, raw CSVs and PCAP traces
     .github/workflows/      Private CI validation
     .vscode/                Editor tasks and interpreter preferences
 
-New runs get a timestamped results directory. Only the original Phase 3
-measurement session is tracked. Local archives stay outside the repository.
+New runs get a timestamped results directory. Git tracks the archived Phase 2
+results and the original Phase 3 measurement session. Local archives stay outside the repository.
 
 Linux
 -----

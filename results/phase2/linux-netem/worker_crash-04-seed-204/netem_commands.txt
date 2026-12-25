@@ -1,0 +1,14 @@
+ip netns add rjd-s10ee1390
+ip netns add rjd-w10ee1390
+ip link add rjs10ee1390 type veth peer name rjw10ee1390
+ip link set rjs10ee1390 netns rjd-s10ee1390
+ip link set rjw10ee1390 netns rjd-w10ee1390
+ip -n rjd-s10ee1390 addr add 10.77.0.1/24 dev rjs10ee1390
+ip -n rjd-s10ee1390 link set rjs10ee1390 up
+ip -n rjd-s10ee1390 link set lo up
+ip -n rjd-w10ee1390 addr add 10.77.0.2/24 dev rjw10ee1390
+ip -n rjd-w10ee1390 link set rjw10ee1390 up
+ip -n rjd-w10ee1390 link set lo up
+Worker 1 receives its first task, then the harness sends SIGKILL.
+ip netns del rjd-w10ee1390
+ip netns del rjd-s10ee1390

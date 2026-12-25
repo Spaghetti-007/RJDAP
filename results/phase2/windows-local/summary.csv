@@ -1,0 +1,17 @@
+backend,scenario,metric,n_passed,minimum,median,maximum
+local,baseline,total_completion_time,5,4297.0,4422.0,4454.0
+local,baseline,reassigned_task_count,5,0.0,0.0,0.0
+local,baseline,duplicate_results_dropped,5,0.0,0.0,0.0
+local,baseline,worker_idle_time_ms,5,17110.0,17627.0,17784.0
+local,worker_crash,total_completion_time,5,4438.0,4516.0,4563.0
+local,worker_crash,reassigned_task_count,5,2.0,3.0,3.0
+local,worker_crash,duplicate_results_dropped,5,0.0,0.0,0.0
+local,worker_crash,worker_idle_time_ms,5,13252.0,13517.0,13643.0
+local,severe_loss,total_completion_time,5,23844.0,26766.0,27797.0
+local,severe_loss,reassigned_task_count,5,126.0,136.0,149.0
+local,severe_loss,duplicate_results_dropped,5,131.0,141.0,161.0
+local,severe_loss,worker_idle_time_ms,5,95345.0,107017.0,110907.0
+local,delayed_acks,total_completion_time,5,41594.0,42250.0,42766.0
+local,delayed_acks,reassigned_task_count,5,0.0,0.0,0.0
+local,delayed_acks,duplicate_results_dropped,5,0.0,0.0,0.0
+local,delayed_acks,worker_idle_time_ms,5,165749.0,168328.0,170437.0

@@ -1,0 +1,5 @@
+dumpcap: '-P' is deprecated; use '-F pcap' to set the output format to pcap.
+Capturing on 'Adapter for loopback traffic capture'
+File: C:\Users\24P0030\Documents\Codex\2026-12-01\run-it-in-vscode-chatgpt-conversation\work\rjdap-phase2\results\windows-local\severe_loss-01-seed-301\trace.pcap
+Packets: 1 Packets: 45 Packets: 53 Packets: 154 Packets: 171 Packets: 246 Packets: 312 Packets: 329 Packets: 368 Packets: 373 Packets: 396 Packets: 401 Packets: 469 Packets: 500 Packets captured: 500
+Packets received/dropped on interface 'Adapter for loopback traffic capture': 500/0 (pcap:0/dumpcap:0/flushed:0/ps_ifdrop:0) (100.0%)

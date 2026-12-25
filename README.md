@@ -29,10 +29,12 @@ outbound delay on localhost. Each run writes a new folder under `results/phase3/
 | [tests](tests/) | Protocol and result handling tests |
 | [scripts](scripts/) | Linux smoke tests and network namespace experiments |
 | [tools](tools/) | Baseline measurements, plots, trace extraction and report builders |
-| [docs](docs/) | Phase 1 proposal and Phase 3 deliverables |
+| [docs](docs/) | Phase 1 proposal, Phase 2 Mini-RFC and Phase 3 deliverables |
 | [results](results/phase3/20261224_202902/) | Original 20 Windows runs and eight packet captures |
 
 ## Evidence
+
+The [Phase 2 Mini-RFC](docs/phase2/RJDAP_Mini_RFC_Phase2.pdf) documents the earlier implementation. Its [archived results](results/phase2/) include 20 Windows runs, 20 Linux netem runs and four fragmentation checks. These measurements predate the Phase 3 code.
 
 The [technical report](docs/phase3/RJDAP_Technical_Report.pdf) uses Windows
 application-level impairment. Linux netem is a separate experiment.

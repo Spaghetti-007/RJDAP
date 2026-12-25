@@ -1,0 +1,8 @@
+ip netns exec rjd-s10ee1394 tc -s qdisc show dev rjs10ee1394
+qdisc netem 800c: root refcnt 5 limit 1000 loss 10% seed 303
+ Sent 133912 bytes 2076 pkt (dropped 235, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+ip netns exec rjd-w10ee1394 tc -s qdisc show dev rjw10ee1394
+qdisc netem 800d: root refcnt 5 limit 1000 loss 10% seed 1303
+ Sent 119031 bytes 1734 pkt (dropped 220, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0

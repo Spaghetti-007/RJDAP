@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="600" viewBox="0 0 1000 600">
+<rect width="1000" height="600" fill="#f7f9fc"/>
+<g font-family="Arial, sans-serif" fill="#172842">
+<text x="26" y="32" font-size="23" font-weight="bold">RJDAP experiment results | netem</text>
+<text x="26" y="54" font-size="14" >Dots show medians. Horizontal lines span the minimum and maximum.</text>
+<rect x="20" y="75" width="465" height="235" rx="8" fill="white"/>
+<text x="35" y="103" font-size="16" font-weight="bold">Completion time (ms)</text>
+<text x="35" y="138" font-size="13" >Baseline</text>
+<line x1="143" y1="133" x2="364" y2="133" stroke="#e0e5ef" stroke-width="1"/>
+<line x1="219.97134925834206" y1="133" x2="222.95528303656485" y2="133" stroke="#1864ab" stroke-width="3"/>
+<line x1="219.97134925834206" y1="128" x2="219.97134925834206" y2="138" stroke="#1864ab" stroke-width="2"/>
+<line x1="222.95528303656485" y1="128" x2="222.95528303656485" y2="138" stroke="#1864ab" stroke-width="2"/>
+<circle cx="221.71354924546648" cy="133" r="5" fill="#084985"/>
+<text x="380" y="138" font-size="12" >14,771.8 (n=5)</text>
+<text x="35" y="172" font-size="13" >Worker crash</text>
+<line x1="143" y1="167" x2="364" y2="167" stroke="#e0e5ef" stroke-width="1"/>
+<line x1="181.6984740067083" y1="167" x2="192.95507350755184" y2="167" stroke="#1864ab" stroke-width="3"/>
+<line x1="181.6984740067083" y1="162" x2="181.6984740067083" y2="172" stroke="#1864ab" stroke-width="2"/>
+<line x1="192.95507350755184" y1="162" x2="192.95507350755184" y2="172" stroke="#1864ab" stroke-width="2"/>
+<circle cx="192.06934638762579" cy="167" r="5" fill="#084985"/>
+<text x="380" y="172" font-size="12" >9,208.6 (n=5)</text>
+<text x="35" y="206" font-size="13" >10% loss</text>
+<line x1="143" y1="201" x2="364" y2="201" stroke="#e0e5ef" stroke-width="1"/>
+<line x1="284.56170195426193" y1="201" x2="302.4537414672384" y2="201" stroke="#1864ab" stroke-width="3"/>
+<line x1="284.56170195426193" y1="196" x2="284.56170195426193" y2="206" stroke="#1864ab" stroke-width="2"/>
+<line x1="302.4537414672384" y1="196" x2="302.4537414672384" y2="206" stroke="#1864ab" stroke-width="2"/>
+<circle cx="301.35177799472774" cy="201" r="5" fill="#084985"/>
+<text x="380" y="206" font-size="12" >29,717.1 (n=5)</text>
+<text x="35" y="240" font-size="13" >150 ms delay</text>
+<line x1="143" y1="235" x2="364" y2="235" stroke="#e0e5ef" stroke-width="1"/>
+<line x1="357.496923492012" y1="235" x2="364.0" y2="235" stroke="#1864ab" stroke-width="3"/>
+<line x1="357.496923492012" y1="230" x2="357.496923492012" y2="240" stroke="#1864ab" stroke-width="2"/>
+<line x1="364.0" y1="230" x2="364.0" y2="240" stroke="#1864ab" stroke-width="2"/>
+<circle cx="362.4793650089441" cy="235" r="5" fill="#084985"/>
+<text x="380" y="240" font-size="12" >41,188.6 (n=5)</text>
+<text x="143" y="286" font-size="12" text-anchor="middle">0</text>
+<text x="364" y="286" font-size="12" text-anchor="middle">41,474.0</text>
+<rect x="515" y="75" width="465" height="235" rx="8" fill="white"/>
+<text x="530" y="103" font-size="16" font-weight="bold">Unique tasks reassigned</text>
+<text x="530" y="138" font-size="13" >Baseline</text>
+<line x1="638" y1="133" x2="859" y2="133" stroke="#e0e5ef" stroke-width="1"/>
+<line x1="638.0" y1="133" x2="638.0" y2="133" stroke="#1864ab" stroke-width="3"/>
+<line x1="638.0" y1="128" x2="638.0" y2="138" stroke="#1864ab" stroke-width="2"/>
+<line x1="638.0" y1="128" x2="638.0" y2="138" stroke="#1864ab" stroke-width="2"/>
+<circle cx="638.0" cy="133" r="5" fill="#084985"/>
+<text x="875" y="138" font-size="12" >0.0 (n=5)</text>
+<text x="530" y="172" font-size="13" >Worker crash</text>
+<line x1="638" y1="167" x2="859" y2="167" stroke="#e0e5ef" stroke-width="1"/>
+<line x1="641.1347517730496" y1="167" x2="642.7021276595744" y2="167" stroke="#1864ab" stroke-width="3"/>
+<line x1="641.1347517730496" y1="162" x2="641.1347517730496" y2="172" stroke="#1864ab" stroke-width="2"/>
+<line x1="642.7021276595744" y1="162" x2="642.7021276595744" y2="172" stroke="#1864ab" stroke-width="2"/>
+<circle cx="642.7021276595744" cy="167" r="5" fill="#084985"/>
+<text x="875" y="172" font-size="12" >3.0 (n=5)</text>
+<text x="530" y="206" font-size="13" >10% loss</text>
+<line x1="638" y1="201" x2="859" y2="201" stroke="#e0e5ef" stroke-width="1"/>
+<line x1="832.354609929078" y1="201" x2="859.0" y2="201" stroke="#1864ab" stroke-width="3"/>
+<line x1="832.354609929078" y1="196" x2="832.354609929078" y2="206" stroke="#1864ab" stroke-width="2"/>
+<line x1="859.0" y1="196" x2="859.0" y2="206" stroke="#1864ab" stroke-width="2"/>
+<circle cx="833.9219858156029" cy="201" r="5" fill="#084985"/>
+<text x="875" y="206" font-size="12" >125.0 (n=5)</text>
+<text x="530" y="240" font-size="13" >150 ms delay</text>
+<line x1="638" y1="235" x2="859" y2="235" stroke="#e0e5ef" stroke-width="1"/>
+<line x1="638.0" y1="235" x2="638.0" y2="235" stroke="#1864ab" stroke-width="3"/>
+<line x1="638.0" y1="230" x2="638.0" y2="240" stroke="#1864ab" stroke-width="2"/>
+<line x1="638.0" y1="230" x2="638.0" y2="240" stroke="#1864ab" stroke-width="2"/>
+<circle cx="638.0" cy="235" r="5" fill="#084985"/>
+<text x="875" y="240" font-size="12" >0.0 (n=5)</text>
+<text x="638" y="286" font-size="12" text-anchor="middle">0</text>
+<text x="859" y="286" font-size="12" text-anchor="middle">141.0</text>
+<rect x="20" y="327" width="465" height="235" rx="8" fill="white"/>
+<text x="35" y="355" font-size="16" font-weight="bold">Duplicate results dropped</text>
+<text x="35" y="390" font-size="13" >Baseline</text>
+<line x1="143" y1="385" x2="364" y2="385" stroke="#e0e5ef" stroke-width="1"/>
+<line x1="143.0" y1="385" x2="143.0" y2="385" stroke="#1864ab" stroke-width="3"/>
+<line x1="143.0" y1="380" x2="143.0" y2="390" stroke="#1864ab" stroke-width="2"/>
+<line x1="143.0" y1="380" x2="143.0" y2="390" stroke="#1864ab" stroke-width="2"/>
+<circle cx="143.0" cy="385" r="5" fill="#084985"/>
+<text x="380" y="390" font-size="12" >0.0 (n=5)</text>
+<text x="35" y="424" font-size="13" >Worker crash</text>
+<line x1="143" y1="419" x2="364" y2="419" stroke="#e0e5ef" stroke-width="1"/>
+<line x1="143.0" y1="419" x2="143.0" y2="419" stroke="#1864ab" stroke-width="3"/>
+<line x1="143.0" y1="414" x2="143.0" y2="424" stroke="#1864ab" stroke-width="2"/>
+<line x1="143.0" y1="414" x2="143.0" y2="424" stroke="#1864ab" stroke-width="2"/>
+<circle cx="143.0" cy="419" r="5" fill="#084985"/>
+<text x="380" y="424" font-size="12" >0.0 (n=5)</text>
+<text x="35" y="458" font-size="13" >10% loss</text>
+<line x1="143" y1="453" x2="364" y2="453" stroke="#e0e5ef" stroke-width="1"/>
+<line x1="333.0909090909091" y1="453" x2="364.0" y2="453" stroke="#1864ab" stroke-width="3"/>
+<line x1="333.0909090909091" y1="448" x2="333.0909090909091" y2="458" stroke="#1864ab" stroke-width="2"/>
+<line x1="364.0" y1="448" x2="364.0" y2="458" stroke="#1864ab" stroke-width="2"/>
+<circle cx="351.6363636363636" cy="453" r="5" fill="#084985"/>
+<text x="380" y="458" font-size="12" >135.0 (n=5)</text>
+<text x="35" y="492" font-size="13" >150 ms delay</text>
+<line x1="143" y1="487" x2="364" y2="487" stroke="#e0e5ef" stroke-width="1"/>
+<line x1="143.0" y1="487" x2="143.0" y2="487" stroke="#1864ab" stroke-width="3"/>
+<line x1="143.0" y1="482" x2="143.0" y2="492" stroke="#1864ab" stroke-width="2"/>
+<line x1="143.0" y1="482" x2="143.0" y2="492" stroke="#1864ab" stroke-width="2"/>
+<circle cx="143.0" cy="487" r="5" fill="#084985"/>
+<text x="380" y="492" font-size="12" >0.0 (n=5)</text>
+<text x="143" y="538" font-size="12" text-anchor="middle">0</text>
+<text x="364" y="538" font-size="12" text-anchor="middle">143.0</text>
+<rect x="515" y="327" width="465" height="235" rx="8" fill="white"/>
+<text x="530" y="355" font-size="16" font-weight="bold">Aggregate worker idle time (ms)</text>
+<text x="530" y="390" font-size="13" >Baseline</text>
+<line x1="638" y1="385" x2="859" y2="385" stroke="#e0e5ef" stroke-width="1"/>
+<line x1="714.2522495473333" y1="385" x2="717.22743509516" y2="385" stroke="#1864ab" stroke-width="3"/>
+<line x1="714.2522495473333" y1="380" x2="714.2522495473333" y2="390" stroke="#1864ab" stroke-width="2"/>
+<line x1="717.22743509516" y1="380" x2="717.22743509516" y2="390" stroke="#1864ab" stroke-width="2"/>
+<circle cx="716.0182199350318" cy="385" r="5" fill="#084985"/>
+<text x="875" y="390" font-size="12" >58,001.3 (n=5)</text>
+<text x="530" y="424" font-size="13" >Worker crash</text>
+<line x1="638" y1="419" x2="859" y2="419" stroke="#e0e5ef" stroke-width="1"/>
+<line x1="665.8962468398241" y1="419" x2="674.1676621609885" y2="419" stroke="#1864ab" stroke-width="3"/>
+<line x1="665.8962468398241" y1="414" x2="665.8962468398241" y2="424" stroke="#1864ab" stroke-width="2"/>
+<line x1="674.1676621609885" y1="414" x2="674.1676621609885" y2="424" stroke="#1864ab" stroke-width="2"/>
+<circle cx="673.4428217621561" cy="419" r="5" fill="#084985"/>
+<text x="875" y="424" font-size="12" >26,349.3 (n=5)</text>
+<text x="530" y="458" font-size="13" >10% loss</text>
+<line x1="638" y1="453" x2="859" y2="453" stroke="#e0e5ef" stroke-width="1"/>
+<line x1="779.514343791466" y1="453" x2="797.3152709569484" y2="453" stroke="#1864ab" stroke-width="3"/>
+<line x1="779.514343791466" y1="448" x2="779.514343791466" y2="458" stroke="#1864ab" stroke-width="2"/>
+<line x1="797.3152709569484" y1="448" x2="797.3152709569484" y2="458" stroke="#1864ab" stroke-width="2"/>
+<circle cx="796.1639090555909" cy="453" r="5" fill="#084985"/>
+<text x="875" y="458" font-size="12" >117,584.2 (n=5)</text>
+<text x="530" y="492" font-size="13" >150 ms delay</text>
+<line x1="638" y1="487" x2="859" y2="487" stroke="#e0e5ef" stroke-width="1"/>
+<line x1="852.8617840406562" y1="487" x2="859.0" y2="487" stroke="#1864ab" stroke-width="3"/>
+<line x1="852.8617840406562" y1="482" x2="852.8617840406562" y2="492" stroke="#1864ab" stroke-width="2"/>
+<line x1="859.0" y1="482" x2="859.0" y2="492" stroke="#1864ab" stroke-width="2"/>
+<circle cx="857.814203236412" cy="487" r="5" fill="#084985"/>
+<text x="875" y="492" font-size="12" >163,417.0 (n=5)</text>
+<text x="638" y="538" font-size="12" text-anchor="middle">0</text>
+<text x="859" y="538" font-size="12" text-anchor="middle">164,298.6</text>
+</g></svg>

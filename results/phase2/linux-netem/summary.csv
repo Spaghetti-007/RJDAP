@@ -1,0 +1,17 @@
+backend,scenario,metric,n_passed,minimum,median,maximum
+netem,baseline,total_completion_time,5,14444.83,14771.78,15004.81
+netem,baseline,reassigned_task_count,5,0.0,0.0,0.0
+netem,baseline,duplicate_results_dropped,5,0.0,0.0,0.0
+netem,baseline,worker_idle_time_ms,5,56688.41,58001.29,58900.26
+netem,worker_crash,total_completion_time,5,7262.35,9208.6,9374.82
+netem,worker_crash,reassigned_task_count,5,2.0,3.0,3.0
+netem,worker_crash,duplicate_results_dropped,5,0.0,0.0,0.0
+netem,worker_crash,worker_idle_time_ms,5,20738.98,26349.35,26888.22
+netem,severe_loss,total_completion_time,5,26566.18,29717.09,29923.89
+netem,severe_loss,reassigned_task_count,5,124.0,125.0,141.0
+netem,severe_loss,duplicate_results_dropped,5,123.0,135.0,143.0
+netem,severe_loss,worker_idle_time_ms,5,105206.38,117584.21,118440.17
+netem,delayed_acks,total_completion_time,5,40253.57,41188.6,41473.97
+netem,delayed_acks,reassigned_task_count,5,0.0,0.0,0.0
+netem,delayed_acks,duplicate_results_dropped,5,0.0,0.0,0.0
+netem,delayed_acks,worker_idle_time_ms,5,159735.26,163417.05,164298.61

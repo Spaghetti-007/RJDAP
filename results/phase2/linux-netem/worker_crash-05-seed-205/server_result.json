@@ -1,0 +1,9 @@
+{
+  "tasks_completed": 1000,
+  "total_completion_time": 7262.35,
+  "reassigned_task_count": 3,
+  "reassignment_events": 3,
+  "duplicate_results_dropped": 0,
+  "started_monotonic": 671.566331562,
+  "finished_monotonic": 678.828678347
+}

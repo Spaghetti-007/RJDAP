@@ -1,0 +1,10 @@
+{
+  "platform": "Linux-6.8.0-147-generic-x86_64-with-glibc2.39",
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "backend": "netem",
+  "tasks": 1000,
+  "padding": 0,
+  "runs_per_scenario": 5,
+  "started_utc": "20261201T223343875300Z",
+  "concurrent_trial_limit": 4
+}

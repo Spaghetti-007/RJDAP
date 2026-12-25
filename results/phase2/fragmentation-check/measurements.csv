@@ -1,0 +1,5 @@
+backend,scenario,run,seed,status,tasks_completed,total_completion_time,reassigned_task_count,reassignment_events,duplicate_results_dropped,worker_idle_time_ms,duplicate_executions,ack_retries_exhausted,error
+local,baseline,1,101,PASS,30,188.0,0,0,0,752.0,0,0,
+local,worker_crash,1,201,PASS,30,453.0,1,1,0,1359.0,0,0,
+local,severe_loss,1,301,PASS,30,2860.0,12,16,11,11158.0,4,0,
+local,delayed_acks,1,401,PASS,30,1344.0,0,0,0,4829.0,0,0,

@@ -1,0 +1,13 @@
+ip netns add rjd-s10ee138a
+ip netns add rjd-w10ee138a
+ip link add rjs10ee138a type veth peer name rjw10ee138a
+ip link set rjs10ee138a netns rjd-s10ee138a
+ip link set rjw10ee138a netns rjd-w10ee138a
+ip -n rjd-s10ee138a addr add 10.77.0.1/24 dev rjs10ee138a
+ip -n rjd-s10ee138a link set rjs10ee138a up
+ip -n rjd-s10ee138a link set lo up
+ip -n rjd-w10ee138a addr add 10.77.0.2/24 dev rjw10ee138a
+ip -n rjd-w10ee138a link set rjw10ee138a up
+ip -n rjd-w10ee138a link set lo up
+ip netns del rjd-w10ee138a
+ip netns del rjd-s10ee138a

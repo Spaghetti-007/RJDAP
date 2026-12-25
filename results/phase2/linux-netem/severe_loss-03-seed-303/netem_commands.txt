@@ -1,0 +1,15 @@
+ip netns add rjd-s10ee1394
+ip netns add rjd-w10ee1394
+ip link add rjs10ee1394 type veth peer name rjw10ee1394
+ip link set rjs10ee1394 netns rjd-s10ee1394
+ip link set rjw10ee1394 netns rjd-w10ee1394
+ip -n rjd-s10ee1394 addr add 10.77.0.1/24 dev rjs10ee1394
+ip -n rjd-s10ee1394 link set rjs10ee1394 up
+ip -n rjd-s10ee1394 link set lo up
+ip -n rjd-w10ee1394 addr add 10.77.0.2/24 dev rjw10ee1394
+ip -n rjd-w10ee1394 link set rjw10ee1394 up
+ip -n rjd-w10ee1394 link set lo up
+ip netns exec rjd-s10ee1394 tc qdisc add dev rjs10ee1394 root netem loss 10% seed 303
+ip netns exec rjd-w10ee1394 tc qdisc add dev rjw10ee1394 root netem loss 10% seed 1303
+ip netns del rjd-w10ee1394
+ip netns del rjd-s10ee1394
