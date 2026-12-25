@@ -29,13 +29,17 @@ jobs:
       - name: Install packet capture tools on the disposable runner
         run: |
           sudo apt-get update
-          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y wireshark-common
-          command -v dumpcap
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends wireshark-common libcap2-bin
+          capture_bin="$(command -v dumpcap)"
+          sudo chown root:"$(id -gn)" "$capture_bin"
+          sudo chmod 750 "$capture_bin"
+          sudo setcap cap_net_raw,cap_net_admin=eip "$capture_bin"
+          dumpcap -D
       - name: Run five repetitions of each kernel netem scenario with captures
         run: |
           command -v tc
           command -v ip
-          sudo env CAPTURE=1 RUNS=5 PYTHON="$(command -v python)" bash scripts/run_netem.sh
+          CAPTURE=1 RUNS=5 PYTHON="$(command -v python)" bash scripts/run_netem.sh
       - name: Verify measurements and packet captures
         run: |
           python - <<'PY'
