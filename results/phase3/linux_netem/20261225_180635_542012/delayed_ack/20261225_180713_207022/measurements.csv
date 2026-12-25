@@ -1,0 +1,6 @@
+completed,correct,completion_s,reassigned,retries,duplicates,failed,distribution,scenario,seed,crash_killed,os,kernel,python,worker_idle_time_ms,executions,window,mode,passed,worker_1_idle_ms,worker_2_idle_ms,worker_3_idle_ms,worker_4_idle_ms
+1000,True,4.853626193013042,0,0,0,0,"{1: 250, 2: 251, 3: 250, 4: 249}",delayed_ack,361,False,Linux,6.8.0-149-generic,3.12.16,22604.68,1000,8,external-netem,True,5656.32,5644.36,5648.18,5655.82
+1000,True,4.860434324014932,0,0,0,0,"{1: 249, 2: 250, 3: 251, 4: 250}",delayed_ack,362,False,Linux,6.8.0-149-generic,3.12.16,22635.1,1000,8,external-netem,True,5668.15,5662.17,5651.09,5653.7
+1000,True,4.860983046004549,0,0,0,0,"{1: 251, 2: 250, 3: 250, 4: 249}",delayed_ack,363,False,Linux,6.8.0-149-generic,3.12.16,22636.14,1000,8,external-netem,True,5660.53,5655.66,5664.85,5655.1
+1000,True,4.858796659042127,0,0,0,0,"{1: 250, 2: 251, 3: 250, 4: 249}",delayed_ack,364,False,Linux,6.8.0-149-generic,3.12.16,22624.14,1000,8,external-netem,True,5659.18,5649.6,5664.08,5651.27
+1000,True,4.856578178994823,0,0,0,0,"{1: 251, 2: 250, 3: 249, 4: 250}",delayed_ack,365,False,Linux,6.8.0-149-generic,3.12.16,22608.46,1000,8,external-netem,True,5648.08,5648.11,5654.33,5657.93

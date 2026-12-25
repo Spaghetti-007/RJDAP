@@ -1,0 +1,2 @@
+completed,correct,completion_s,reassigned,retries,duplicates,failed,distribution,scenario,seed,crash_killed,os,kernel,python,worker_idle_time_ms,executions,window,mode,passed,worker_1_idle_ms,worker_2_idle_ms,worker_3_idle_ms,worker_4_idle_ms
+1000,True,1.7908366710180417,162,203,188,0,"{1: 246, 2: 335, 3: 314, 4: 308}",loss,364,False,Linux,6.8.0-149-generic,3.12.16,10380.2,1068,8,external-netem,True,2587.91,2603.44,2588.83,2600.01
